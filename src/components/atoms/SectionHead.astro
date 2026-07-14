@@ -1,0 +1,20 @@
+---
+/* Standard section header: eyebrow + h2 + lead paragraph.
+   Matches the original `.sec-head` block. Renders each element as an
+   `.r-child` so it participates in the reveal-on-scroll stagger.
+   The paragraph comes from the default slot. */
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	class?: string;
+}
+const { eyebrow, title, class: className = '' } = Astro.props;
+---
+
+<div class:list={['max-w-[640px] mb-[clamp(24px,3vw,38px)]', className]}>
+	<Eyebrow class="r-child">{eyebrow}</Eyebrow>
+	<h2 class="r-child text-[clamp(2rem,3.8vw,3rem)] mt-[.5em] mb-[.4em]">{title}</h2>
+	<p class="r-child text-copy text-[1.1rem] m-0"><slot /></p>
+</div>

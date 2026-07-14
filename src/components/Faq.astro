@@ -1,0 +1,35 @@
+---
+import Eyebrow from './atoms/Eyebrow.astro';
+---
+
+<section id="faq" class="pb-[clamp(44px,5.5vw,80px)] pt-0">
+	<div class="wrap reveal grid grid-cols-[.7fr_1.3fr] gap-[clamp(28px,5vw,64px)] items-start max-[900px]:grid-cols-1">
+		<div>
+			<Eyebrow class="r-child">Questions</Eyebrow>
+			<h2 class="r-child text-[clamp(2rem,3.6vw,2.8rem)] mt-[.4em]">Good to know.</h2>
+			<p class="r-child text-copy mt-[.6rem] mb-0">Can't find what you're looking for? Reach out and we'll answer directly.</p>
+		</div>
+		<div class="faq-list flex flex-col">
+			<details class="faq-item r-child" open>
+				<summary>Where do you provide care?<span class="plus"></span></summary>
+				<p class="faq-answer text-copy m-0 max-w-[60ch] text-[1.03rem] pt-0 pb-[22px]">On site, at the bedside, inside the skilled nursing facilities we partner with. Care comes to the patient rather than the other way around.</p>
+			</details>
+			<details class="faq-item r-child">
+				<summary>Do patients have to travel for appointments?<span class="plus"></span></summary>
+				<p class="faq-answer text-copy m-0 max-w-[60ch] text-[1.03rem] pt-0 pb-[22px]">No. Because our physicians see patients in place, there are no transfers to coordinate and no time lost to transport.</p>
+			</details>
+			<details class="faq-item r-child">
+				<summary>Who delivers the care?<span class="plus"></span></summary>
+				<p class="faq-answer text-copy m-0 max-w-[60ch] text-[1.03rem] pt-0 pb-[22px]">A physician-led team backed by advanced practice support, so patients get physician oversight with the consistency of regular, timely visits.</p>
+			</details>
+			<details class="faq-item r-child">
+				<summary>How do you work with our therapy and nursing teams?<span class="plus"></span></summary>
+				<p class="faq-answer text-copy m-0 max-w-[60ch] text-[1.03rem] pt-0 pb-[22px]">Closely. We coordinate goals with therapy, keep nursing informed, and fit our communication into the routines your staff already follow.</p>
+			</details>
+			<details class="faq-item r-child">
+				<summary>How do we get started?<span class="plus"></span></summary>
+				<p class="faq-answer text-copy m-0 max-w-[60ch] text-[1.03rem] pt-0 pb-[22px]">Reach out by email or phone. Onboarding is brief, and we handle the setup so coverage can begin without disrupting your operations.</p>
+			</details>
+		</div>
+	</div>
+</section>

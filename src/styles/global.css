@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design tokens — Myrtle Health
+   Exposed as Tailwind utilities: bg-myrtle, text-fern,
+   border-mist, font-serif, etc.
+   ============================================================ */
+@theme {
+  --color-ink: #122f27;        /* deepest myrtle, near-black green */
+  --color-myrtle: #204a3c;     /* primary dark green */
+  --color-fern: #4c7a63;       /* mid green */
+  --color-sage: #9ab8a8;       /* soft sage */
+  --color-mist: #dfe8e1;       /* pale green wash */
+  --color-paper: #f1f4ee;      /* cool green-tinted off-white */
+  --color-card: #fbfcf9;       /* near-white card */
+  --color-gold: #c08a3e;       /* single warm accent */
+  --color-gold-deep: #a5722c;
+
+  /* muted body-copy inks used throughout the original design */
+  --color-copy: #3a4c44;
+  --color-copy-2: #3f5149;
+  --color-copy-3: #33453d;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: clamp(16px, 1.05vw, 18px);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ============================================================
+   Component layer — the pseudo-element / stateful widgets that
+   are cleaner as CSS than as utility soup. Everything else lives
+   as Tailwind utilities directly on the components.
+   ============================================================ */
+@layer components {
+  /* ---- content width container ---- */
+  .wrap {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 64px);
+  }
+
+  /* ---- eyebrow: label with a leading gold rule ---- */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-fern);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 2px;
+    background: var(--color-gold);
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  /* ---- nav link underline ---- */
+  .nav-link {
+    position: relative;
+    padding: 0.3em 0;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background: var(--color-gold);
+    transition: width 0.28s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  /* ---- FAQ disclosure + animated plus ---- */
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    color: var(--color-ink);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .plus {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    position: relative;
+    transition: transform 0.3s ease;
+    color: var(--color-fern);
+  }
+  .faq-item summary .plus::before,
+  .faq-item summary .plus::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+    border-radius: 2px;
+  }
+  .faq-item summary .plus::before { top: 12px; left: 4px; width: 18px; height: 2px; }
+  .faq-item summary .plus::after  { top: 4px; left: 12px; width: 2px; height: 18px; transition: transform 0.3s ease; }
+  .faq-item[open] summary .plus::after { transform: rotate(90deg); }
+  .faq-item[open] summary { color: var(--color-myrtle); }
+
+  /* ---- process steps auto-numbering context (kept for parity) ---- */
+  .steps { counter-reset: step; }
+}
+
+/* ============================================================
+   Sticky header background on scroll (toggled via .scrolled by JS)
+   ============================================================ */
+.site-head {
+  transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+.site-head.scrolled {
+  background: rgba(241, 244, 238, 0.82);
+  backdrop-filter: saturate(1.2) blur(12px);
+  box-shadow: 0 1px 0 rgba(18, 47, 39, 0.08);
+}
+
+/* ============================================================
+   Mobile navigation panel (toggled via .open by JS)
+   ============================================================ */
+@media (max-width: 900px) {
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    top: 74px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: var(--color-paper);
+    padding: 8px clamp(20px, 5vw, 64px) 24px;
+    box-shadow: 0 20px 30px -20px rgba(18, 47, 39, 0.4);
+    transform: translateY(-140%);
+    transition: transform 0.35s ease;
+  }
+  .nav.open { transform: translateY(0); }
+  .nav a {
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-mist);
+  }
+  .nav .nav-link::after { display: none; }
+  .nav .btn { margin-top: 14px; width: 100%; justify-content: center; }
+  .nav-toggle { display: inline-flex !important; }
+}
+
+/* ============================================================
+   Reveal-on-scroll system.
+   Visible by default; only hidden while JS runs (html.pre).
+   IntersectionObserver adds .in to each .reveal block.
+   ============================================================ */
+.reveal .r-child { transition: opacity 0.6s ease, transform 0.6s ease; }
+html.pre [data-hero],
+html.pre [data-hero-visual] { opacity: 0; }
+html.pre .reveal .r-child { opacity: 0; transform: translateY(20px); }
+.reveal.in .r-child { opacity: 1; transform: none; }
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.pre [data-hero],
+  html.pre [data-hero-visual] { opacity: 1; }
+  .reveal .r-child { opacity: 1 !important; transform: none !important; transition: none; }
+}

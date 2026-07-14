@@ -1,0 +1,29 @@
+---
+import SectionHead from './atoms/SectionHead.astro';
+---
+
+<section id="services" class="pb-[clamp(44px,5.5vw,80px)] pt-0">
+	<div class="wrap">
+		<SectionHead class="reveal" eyebrow="What we deliver" title="Consistent physiatry, on site.">A physician-led model with advanced practice support, built to fit the way skilled nursing facilities already work.</SectionHead>
+
+		<div class="reveal grid grid-cols-3 gap-[clamp(18px,2vw,26px)] max-[900px]:grid-cols-1">
+			<article class="card r-child bg-card border border-mist rounded-[18px] p-[30px_28px] flex flex-col gap-[.7rem] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-28px_rgba(18,47,39,.45)] hover:border-sage">
+				<svg class="ico w-10 h-10 text-myrtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"/><path d="M3 12h4l2-4 2 8 2-5 1 1h5" stroke-width="1.4"/></svg>
+				<h3 class="text-[1.32rem]">Bedside consults</h3>
+				<p class="text-copy-2 m-0 text-base">Physician evaluation and rehabilitation management delivered directly at the bedside, without transferring the patient elsewhere.</p>
+			</article>
+
+			<article class="card r-child bg-card border border-mist rounded-[18px] p-[30px_28px] flex flex-col gap-[.7rem] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-28px_rgba(18,47,39,.45)] hover:border-sage">
+				<svg class="ico w-10 h-10 text-myrtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg>
+				<h3 class="text-[1.32rem]">Rehabilitation management</h3>
+				<p class="text-copy-2 m-0 text-base">Care plans coordinated with therapy and nursing so goals for function, pain, and mobility move forward together.</p>
+			</article>
+
+			<article class="card r-child bg-card border border-mist rounded-[18px] p-[30px_28px] flex flex-col gap-[.7rem] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-28px_rgba(18,47,39,.45)] hover:border-sage">
+				<svg class="ico w-10 h-10 text-myrtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/><circle cx="12" cy="12" r="3.2"/></svg>
+				<h3 class="text-[1.32rem]">Reliable continuity</h3>
+				<p class="text-copy-2 m-0 text-base">Timely, consistent follow-through visit after visit, keeping recovery on track and the whole care team aligned.</p>
+			</article>
+		</div>
+	</div>
+</section>

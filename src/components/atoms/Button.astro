@@ -1,0 +1,41 @@
+---
+/* Pill button rendered as an anchor.
+   variant: primary | gold | ghost
+   size:    default | nav  (nav = tighter padding for the header)
+   The `btn` marker class is kept so the mobile-nav rules in global.css
+   (full-width, centered) still apply. Extra attributes (href, data-scroll,
+   aria-label, …) are spread through. */
+interface Props {
+	variant?: 'primary' | 'gold' | 'ghost';
+	size?: 'default' | 'nav';
+	class?: string;
+	[key: string]: unknown;
+}
+const { variant = 'primary', size = 'default', class: className = '', ...rest } = Astro.props;
+
+const base =
+	'btn group relative inline-flex items-center gap-[.6em] font-sans font-semibold text-[.98rem] no-underline cursor-pointer border-0 rounded-full transition-[transform,background,color,box-shadow] duration-[250ms] ease-[ease]';
+
+const pad =
+	size === 'nav'
+		? 'px-[1.2em] py-[.6em]'
+		: variant === 'ghost'
+			? 'px-[.2em] py-[.95em]'
+			: 'px-[1.6em] py-[.95em]';
+
+/* The transparent `::after` overhang (extends the hover/hit region ~6px below)
+   keeps the pointer "inside" while the button lifts 2px on hover, preventing the
+   hover→drop→hover oscillation that made edge hovers feel janky. Only the lifting
+   variants need it. */
+const liftBuffer = "after:content-[''] after:absolute after:inset-x-0 after:top-0 after:-bottom-1.5";
+
+const variants: Record<string, string> = {
+	primary: `bg-myrtle text-paper shadow-[0_10px_24px_-12px_rgba(18,47,39,.6)] hover:bg-ink hover:-translate-y-0.5 ${liftBuffer}`,
+	gold: `bg-gold text-ink hover:bg-gold-deep hover:text-white hover:-translate-y-0.5 ${liftBuffer}`,
+	ghost: 'bg-transparent text-myrtle',
+};
+---
+
+<a {...rest} class:list={[base, pad, variants[variant], className]}>
+	<slot />
+</a>

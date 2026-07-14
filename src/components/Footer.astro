@@ -1,0 +1,28 @@
+---
+import Leaf from './atoms/Leaf.astro';
+---
+
+<footer class="site-foot bg-ink text-mist pt-[clamp(40px,6vw,60px)] pb-8">
+	<div class="wrap">
+		<div class="flex flex-wrap gap-y-6 gap-x-10 justify-between items-start">
+			<div>
+				<div class="flex items-center gap-[.55em] font-serif text-[1.3rem] text-paper">
+					<Leaf variant="sage" class="w-6 h-6" />
+					<span>Myrtle Health</span>
+				</div>
+				<p class="max-w-[34ch] mt-[.7rem] text-sage text-[.96rem]">Specialized physiatry, delivered on site to patients in skilled nursing facilities.</p>
+			</div>
+			<nav class="flex gap-[22px] flex-wrap" aria-label="Footer">
+				<a href="#about" class="no-underline text-mist text-[.95rem] hover:text-paper" data-scroll>About</a>
+				<a href="#services" class="no-underline text-mist text-[.95rem] hover:text-paper" data-scroll>Services</a>
+				<a href="#approach" class="no-underline text-mist text-[.95rem] hover:text-paper" data-scroll>Approach</a>
+				<a href="#contact" class="no-underline text-mist text-[.95rem] hover:text-paper" data-scroll>Contact</a>
+				<a href="https://myrtlehealth.rowsone.com/careers" class="no-underline text-mist text-[.95rem] hover:text-paper" target="_blank" rel="noopener noreferrer">Careers</a>
+			</nav>
+		</div>
+		<div class="border-t border-[rgba(154,184,168,.2)] mt-[34px] pt-5 flex flex-wrap gap-y-2.5 gap-x-5 justify-between text-[.85rem] text-sage">
+			<span>&copy; <span id="year"></span> Myrtle Health. All rights reserved.</span>
+			<span>myrtlehealthco.com</span>
+		</div>
+	</div>
+</footer>

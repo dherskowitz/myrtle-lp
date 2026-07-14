@@ -1,0 +1,59 @@
+---
+import Button from './atoms/Button.astro';
+import ArrowIcon from './atoms/ArrowIcon.astro';
+---
+
+<section class="hero pt-[clamp(32px,4vw,56px)] pb-[clamp(40px,5vw,72px)]" id="hero">
+	<div class="wrap grid grid-cols-[1.05fr_.95fr] gap-[clamp(32px,5vw,72px)] items-center max-[900px]:grid-cols-1 max-[900px]:gap-[44px]">
+		<div>
+			<span class="eyebrow" data-hero>Physiatry at the bedside</span>
+			<h1 class="text-[clamp(2.5rem,5.6vw,4.4rem)] max-w-[15ch] mt-[.5em] mb-[.55em]" data-hero>Rehabilitation medicine that meets patients <span class="accent italic text-fern">where they recover.</span></h1>
+			<p class="lede text-[clamp(1.08rem,1.4vw,1.28rem)] text-copy-3 max-w-[50ch] mt-0 mb-8" data-hero>Myrtle Health is a specialized physiatry group delivering high-quality, on-site care to patients in skilled nursing facilities.</p>
+			<div class="flex flex-wrap gap-y-[.9rem] gap-x-[1.4rem] items-center" data-hero>
+				<Button variant="primary" href="#contact" data-scroll>Get in touch <ArrowIcon /></Button>
+				<Button variant="ghost" href="#approach" data-scroll>See how we work</Button>
+			</div>
+		</div>
+
+		<div class="hero-visual" data-hero-visual>
+			<div class="panel bg-card border border-mist rounded-[22px] p-[26px_26px_20px] shadow-[0_30px_60px_-34px_rgba(18,47,39,.4)] relative overflow-hidden" aria-hidden="true">
+				<div class="flex items-baseline justify-between mb-1.5">
+					<span class="font-sans font-semibold text-[.82rem] tracking-[.14em] uppercase text-fern">Functional progress</span>
+					<span class="font-serif italic text-myrtle text-[1.05rem]">recovery, tracked</span>
+				</div>
+				<div class="relative">
+					<svg class="curve-svg w-full h-auto block" viewBox="0 0 440 260" preserveAspectRatio="none" role="img">
+						<defs>
+							<linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+								<stop offset="0" stop-color="#4c7a63" stop-opacity="0.28"></stop>
+								<stop offset="1" stop-color="#4c7a63" stop-opacity="0"></stop>
+							</linearGradient>
+						</defs>
+						<!-- gridlines -->
+						<g stroke="#dfe8e1" stroke-width="1">
+							<line x1="0" y1="60" x2="440" y2="60"></line>
+							<line x1="0" y1="120" x2="440" y2="120"></line>
+							<line x1="0" y1="180" x2="440" y2="180"></line>
+						</g>
+						<!-- area under curve -->
+						<path id="curveArea" fill="url(#fill)" opacity="0"
+							d="M10,220 C90,214 120,180 180,150 C240,120 280,86 340,64 C380,50 410,44 430,40 L430,250 L10,250 Z"></path>
+						<!-- the recovery line (draws in) -->
+						<path id="curveLine" fill="none" stroke="#204a3c" stroke-width="3" stroke-linecap="round"
+							d="M10,220 C90,214 120,180 180,150 C240,120 280,86 340,64 C380,50 410,44 430,40"></path>
+						<!-- milestone dots -->
+						<g id="curveDots">
+							<circle cx="10"  cy="220" r="5" fill="#c08a3e"></circle>
+							<circle cx="180" cy="150" r="5" fill="#c08a3e"></circle>
+							<circle cx="340" cy="64"  r="5" fill="#c08a3e"></circle>
+							<circle cx="430" cy="40"  r="6" fill="#204a3c" stroke="#c08a3e" stroke-width="2.5"></circle>
+						</g>
+					</svg>
+				</div>
+				<div class="flex justify-between mt-2.5 text-[.78rem] text-fern tracking-[.04em]">
+					<span>Admission</span><span>Ongoing care</span><span>Return of function</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

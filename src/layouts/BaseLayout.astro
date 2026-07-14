@@ -1,0 +1,201 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Myrtle Health — On-site physiatry for skilled nursing',
+	description = 'Myrtle Health is a specialized physiatry group delivering high-quality, on-site rehabilitation medicine to patients in skilled nursing facilities.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		{/* Add .pre only when we intend to animate, so content is fully visible
+		    if JS is disabled or reduced-motion is on. Runs before paint = no flash. */}
+		<script is:inline>
+			(function () {
+				try {
+					if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+						document.documentElement.classList.add('pre');
+					}
+				} catch (e) {}
+			})();
+		</script>
+	</head>
+	<body>
+		<slot />
+
+		{/* GSAP from CDN (classic script, executes during parse before the bundled module below) */}
+		<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+		<script>
+			(function () {
+				var html = document.documentElement;
+				var reduce = false;
+				try {
+					reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				} catch (e) {}
+
+				var yearEl = document.getElementById('year');
+				if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+				/* ---- mobile menu ---- */
+				var toggle = document.getElementById('navToggle');
+				var nav = document.getElementById('primaryNav');
+				if (toggle && nav) {
+					toggle.addEventListener('click', function () {
+						var open = nav.classList.toggle('open');
+						toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+						toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+					});
+				}
+
+				/* ---- smooth scroll (native, header-offset aware) ---- */
+				function scrollToTarget(id) {
+					var el = document.querySelector(id);
+					if (!el) return;
+					var y = el.getBoundingClientRect().top + window.pageYOffset - 62;
+					try {
+						window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+					} catch (e) {
+						window.scrollTo(0, y);
+					}
+				}
+				document.querySelectorAll('[data-scroll]').forEach(function (link) {
+					link.addEventListener('click', function (e) {
+						var id = link.getAttribute('href');
+						if (id && id.charAt(0) === '#') {
+							e.preventDefault();
+							if (nav && nav.classList.contains('open')) {
+								nav.classList.remove('open');
+								if (toggle) toggle.setAttribute('aria-expanded', 'false');
+							}
+							scrollToTarget(id);
+						}
+					});
+				});
+
+				/* ---- header background on scroll ---- */
+				var head = document.querySelector('.site-head');
+				function onScroll() {
+					if (head) head.classList.toggle('scrolled', window.scrollY > 40);
+				}
+				onScroll();
+				window.addEventListener('scroll', onScroll, { passive: true });
+
+				/* ---- reveal-on-scroll via IntersectionObserver ---- */
+				var blocks = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+				function showBlock(block) {
+					var kids = block.querySelectorAll('.r-child');
+					for (var i = 0; i < kids.length; i++) {
+						kids[i].style.transitionDelay = i * 80 + 'ms';
+					}
+					block.classList.add('in');
+				}
+				if (reduce || !('IntersectionObserver' in window)) {
+					blocks.forEach(showBlock);
+				} else {
+					var io = new IntersectionObserver(
+						function (entries) {
+							entries.forEach(function (en) {
+								if (en.isIntersecting) {
+									showBlock(en.target);
+									io.unobserve(en.target);
+								}
+							});
+						},
+						{ rootMargin: '0px 0px -12% 0px', threshold: 0.12 }
+					);
+					blocks.forEach(function (b) {
+						io.observe(b);
+					});
+					// Any block already in view on load: reveal immediately
+					blocks.forEach(function (b) {
+						if (b.getBoundingClientRect().top < window.innerHeight) showBlock(b);
+					});
+				}
+
+				/* ---- hero entrance + signature curve (GSAP, fully guarded) ---- */
+				function revealHeroStatic() {
+					document.querySelectorAll('[data-hero],[data-hero-visual]').forEach(function (el) {
+						el.style.opacity = 1;
+						el.style.transform = 'none';
+					});
+					var ca = document.getElementById('curveArea');
+					if (ca) ca.style.opacity = 1;
+					html.classList.remove('pre');
+				}
+
+				var gsapOK = typeof gsap !== 'undefined';
+				if (!gsapOK || reduce) {
+					revealHeroStatic();
+				} else {
+					try {
+						html.classList.remove('pre'); // gsap now controls inline styles
+						var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+						tl.from('[data-hero]', { y: 26, opacity: 0, duration: 0.8, stagger: 0.12 }).from(
+							'[data-hero-visual]',
+							{ y: 30, opacity: 0, scale: 0.97, duration: 0.9 },
+							'-=0.5'
+						);
+
+						var line = document.getElementById('curveLine');
+						if (line && line.getTotalLength) {
+							var len = line.getTotalLength();
+							gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
+							gsap.set('#curveDots circle', { scale: 0, transformOrigin: 'center' });
+							tl.to(line, { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut' }, '-=0.6')
+								.to('#curveArea', { opacity: 1, duration: 0.8 }, '-=0.9')
+								.to(
+									'#curveDots circle',
+									{ scale: 1, duration: 0.45, stagger: 0.14, ease: 'back.out(2)' },
+									'-=1.0'
+								);
+						} else {
+							var ca2 = document.getElementById('curveArea');
+							if (ca2) ca2.style.opacity = 1;
+						}
+					} catch (err) {
+						revealHeroStatic();
+					}
+				}
+
+				/* ---- FAILSAFE: nothing may stay invisible ---- */
+				setTimeout(function () {
+					document.querySelectorAll('[data-hero],[data-hero-visual]').forEach(function (el) {
+						if (parseFloat(getComputedStyle(el).opacity) === 0) {
+							el.style.opacity = 1;
+							el.style.transform = 'none';
+						}
+					});
+					var ca = document.getElementById('curveArea');
+					if (ca && parseFloat(getComputedStyle(ca).opacity) === 0) ca.style.opacity = 1;
+					blocks.forEach(function (b) {
+						if (!b.classList.contains('in') && b.getBoundingClientRect().top < window.innerHeight) {
+							showBlock(b);
+						}
+					});
+					html.classList.remove('pre');
+				}, 2400);
+			})();
+		</script>
+	</body>
+</html>

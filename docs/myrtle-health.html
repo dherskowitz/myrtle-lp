@@ -1,0 +1,764 @@
+<!--
+  Myrtle Health Co - single page marketing site
+  Stack: vanilla HTML/CSS/JS + GSAP (ScrollTrigger, ScrollToPlugin) from CDN
+  Design: myrtle-green botanical / clinical-warm. Signature = self-drawing recovery curve.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myrtle Health Co — On-site physiatry for skilled nursing</title>
+<meta name="description" content="Myrtle Health Co is a specialized physiatry group delivering high-quality, on-site rehabilitation medicine to patients in skilled nursing facilities.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#122f27;        /* deepest myrtle, near-black green */
+    --myrtle:#204a3c;     /* primary dark green */
+    --fern:#4c7a63;       /* mid green */
+    --sage:#9ab8a8;       /* soft sage */
+    --mist:#dfe8e1;       /* pale green wash */
+    --paper:#f1f4ee;      /* cool green-tinted off-white */
+    --card:#fbfcf9;       /* near-white card */
+    --gold:#c08a3e;       /* single warm accent */
+    --gold-deep:#a5722c;
+
+    --maxw:1180px;
+    --gutter:clamp(20px,5vw,64px);
+
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:clamp(16px,1.05vw,18px);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:-0.01em;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter);}
+
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:.74rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--fern);
+    display:inline-flex;
+    align-items:center;
+    gap:.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:2px;background:var(--gold);display:inline-block;border-radius:2px;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.6em;
+    font-family:var(--sans);font-weight:600;font-size:.98rem;
+    text-decoration:none;cursor:pointer;border:0;
+    padding:.95em 1.6em;border-radius:999px;
+    transition:transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .btn svg{transition:transform .25s ease;}
+  .btn:hover svg{transform:translateX(4px);}
+  .btn-primary{background:var(--myrtle);color:var(--paper);box-shadow:0 10px 24px -12px rgba(18,47,39,.6);}
+  .btn-primary:hover{background:var(--ink);transform:translateY(-2px);}
+  .btn-gold{background:var(--gold);color:var(--ink);}
+  .btn-gold:hover{background:var(--gold-deep);color:#fff;transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--myrtle);padding-inline:.2em;}
+  .btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;border-radius:6px;}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    transition:background .3s ease, box-shadow .3s ease, backdrop-filter .3s ease;
+  }
+  .site-head.scrolled{
+    background:rgba(241,244,238,.82);
+    backdrop-filter:saturate(1.2) blur(12px);
+    box-shadow:0 1px 0 rgba(18,47,39,.08);
+  }
+  .head-inner{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .brand{display:flex;align-items:center;gap:.6em;text-decoration:none;font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
+  .brand .leaf{width:26px;height:26px;flex:none;}
+  .nav{display:flex;align-items:center;gap:2rem;}
+  .nav a{text-decoration:none;font-weight:500;font-size:.96rem;color:var(--myrtle);position:relative;padding:.3em 0;}
+  .nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:width .28s ease;}
+  .nav a:hover::after{width:100%;}
+  .nav .btn{padding:.6em 1.2em;}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px;color:var(--ink);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(32px,4vw,56px) 0 clamp(40px,5vw,72px);}
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center;
+  }
+  .hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);max-width:15ch;margin:.5em 0 .55em;}
+  .hero h1 .accent{font-style:italic;color:var(--fern);}
+  .hero p.lede{font-size:clamp(1.08rem,1.4vw,1.28rem);color:#33453d;max-width:50ch;margin:0 0 2rem;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.9rem 1.4rem;align-items:center;}
+  .hero-cta .note{font-size:.92rem;color:var(--fern);}
+
+  /* recovery-curve panel = signature */
+  .panel{
+    background:var(--card);
+    border:1px solid var(--mist);
+    border-radius:22px;
+    padding:26px 26px 20px;
+    box-shadow:0 30px 60px -34px rgba(18,47,39,.4);
+    position:relative;overflow:hidden;
+  }
+  .panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;}
+  .panel-title{font-family:var(--sans);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fern);}
+  .panel-sub{font-family:var(--serif);font-style:italic;color:var(--myrtle);font-size:1.05rem;}
+  .curve-wrap{position:relative;}
+  .curve-svg{width:100%;height:auto;display:block;}
+  .panel-legend{display:flex;justify-content:space-between;margin-top:10px;font-size:.78rem;color:var(--fern);letter-spacing:.04em;}
+
+  /* ---------- section shell ---------- */
+  section{position:relative;}
+  .section-pad{padding:clamp(44px,5.5vw,80px) 0;}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--mist) 20%,var(--mist) 80%,transparent);}
+  .sec-head{max-width:640px;margin-bottom:clamp(24px,3vw,38px);}
+  .sec-head h2{font-size:clamp(2rem,3.8vw,3rem);margin:.5em 0 .4em;}
+  .sec-head p{color:#3a4c44;font-size:1.1rem;margin:0;}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start;}
+  .about-lead{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.3;color:var(--ink);}
+  .about-lead em{color:var(--fern);font-style:italic;}
+  .about-body p{color:#3a4c44;margin:0 0 1.1rem;}
+  .about-body p:last-child{margin-bottom:0;}
+
+  /* services cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,26px);}
+  .card{
+    background:var(--card);border:1px solid var(--mist);border-radius:18px;
+    padding:30px 28px;display:flex;flex-direction:column;gap:.7rem;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -28px rgba(18,47,39,.45);border-color:var(--sage);}
+  .card .ico{width:40px;height:40px;color:var(--myrtle);}
+  .card h3{font-size:1.32rem;}
+  .card p{color:#3f5149;margin:0;font-size:1rem;}
+
+  /* approach - outcome pillars over a shared baseline */
+  .approach{background:var(--myrtle);color:var(--paper);border-radius:28px;padding:clamp(40px,6vw,72px) clamp(28px,5vw,64px);}
+  .approach .eyebrow{color:var(--sage);}
+  .approach .eyebrow::before{background:var(--gold);}
+  .approach h2{color:var(--paper);font-size:clamp(1.9rem,3.4vw,2.7rem);max-width:18ch;margin:.5em 0 .4em;}
+  .approach .intro{color:var(--mist);max-width:52ch;margin:0 0 clamp(30px,4vw,48px);}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);}
+  .pillar{border-top:2px solid rgba(154,184,168,.4);padding-top:18px;}
+  .pillar .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);margin-bottom:14px;box-shadow:0 0 0 5px rgba(192,138,62,.18);}
+  .pillar h3{color:var(--paper);font-size:1.4rem;margin-bottom:.4em;}
+  .pillar p{color:var(--mist);margin:0;font-size:.99rem;}
+
+  /* cta band */
+  .cta-band{text-align:center;padding:clamp(40px,5vw,72px) 0;}
+  .cta-band h2{font-size:clamp(2rem,4vw,3.2rem);max-width:16ch;margin:0 auto .9rem;}
+  .cta-band p{color:#3a4c44;max-width:46ch;margin:0 auto 2rem;font-size:1.12rem;}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center;}
+  .contact-lead h2{font-size:clamp(2rem,3.8vw,3rem);margin:.5em 0 .5em;}
+  .contact-lead p{color:#3a4c44;margin:0;font-size:1.1rem;}
+  .contact-list{display:flex;flex-direction:column;gap:18px;}
+  .contact-item{
+    display:flex;align-items:center;gap:18px;text-decoration:none;
+    background:var(--card);border:1px solid var(--mist);border-radius:16px;padding:20px 24px;
+    transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+  }
+  .contact-item:hover{transform:translateY(-3px);border-color:var(--sage);box-shadow:0 18px 38px -26px rgba(18,47,39,.45);}
+  .contact-item .ci-ico{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--mist);color:var(--myrtle);}
+  .contact-item .ci-label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fern);font-weight:600;}
+  .contact-item .ci-value{font-family:var(--serif);font-size:1.32rem;color:var(--ink);}
+
+  /* footer */
+  .site-foot{background:var(--ink);color:var(--mist);padding:clamp(40px,6vw,60px) 0 32px;}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:flex-start;}
+  .foot-brand{display:flex;align-items:center;gap:.55em;font-family:var(--serif);font-size:1.3rem;color:var(--paper);}
+  .foot-brand .leaf{width:24px;height:24px;}
+  .foot-tag{max-width:34ch;margin:.7rem 0 0;color:var(--sage);font-size:.96rem;}
+  .foot-nav{display:flex;gap:22px;flex-wrap:wrap;}
+  .foot-nav a{text-decoration:none;color:var(--mist);font-size:.95rem;}
+  .foot-nav a:hover{color:var(--paper);}
+  .foot-bottom{border-top:1px solid rgba(154,184,168,.2);margin-top:34px;padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;font-size:.85rem;color:var(--sage);}
+
+  /* who we serve — 4-up */
+  .cards.four{grid-template-columns:repeat(4,1fr);}
+  .card .tag{font-family:var(--sans);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);}
+
+  /* focus areas */
+  .focus-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center;}
+  .focus-copy h2{font-size:clamp(2rem,3.6vw,2.8rem);margin:.4em 0 .5em;}
+  .focus-copy p{color:#3a4c44;margin:0;font-size:1.08rem;}
+  .tags{display:flex;flex-wrap:wrap;gap:12px;}
+  .tag-chip{
+    display:inline-flex;align-items:center;gap:.55em;
+    background:var(--card);border:1px solid var(--mist);border-radius:999px;
+    padding:.72em 1.15em;font-weight:500;font-size:.98rem;color:var(--myrtle);
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .tag-chip:hover{transform:translateY(-2px);border-color:var(--sage);background:#fff;}
+  .tag-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;}
+
+  /* how it works — numbered process (real sequence) */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.2vw,30px);counter-reset:step;}
+  .step{position:relative;padding-top:24px;border-top:2px solid var(--mist);}
+  .step .num{font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--sage);display:block;margin-bottom:.35em;}
+  .step h3{font-size:1.22rem;margin-bottom:.4em;}
+  .step p{color:#3f5149;margin:0;font-size:.98rem;}
+
+  /* faq */
+  .faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,5vw,64px);align-items:start;}
+  .faq-list{display:flex;flex-direction:column;}
+  .faq-item{border-top:1px solid var(--mist);}
+  .faq-item:last-child{border-bottom:1px solid var(--mist);}
+  .faq-item summary{
+    list-style:none;cursor:pointer;padding:22px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    font-family:var(--serif);font-size:1.22rem;color:var(--ink);
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary .plus{flex:none;width:26px;height:26px;position:relative;transition:transform .3s ease;color:var(--fern);}
+  .faq-item summary .plus::before,.faq-item summary .plus::after{content:"";position:absolute;background:currentColor;border-radius:2px;}
+  .faq-item summary .plus::before{top:12px;left:4px;width:18px;height:2px;}
+  .faq-item summary .plus::after{top:4px;left:12px;width:2px;height:18px;transition:transform .3s ease;}
+  .faq-item[open] summary .plus::after{transform:rotate(90deg);}
+  .faq-item[open] summary{color:var(--myrtle);}
+  .faq-answer{padding:0 0 22px;color:#3a4c44;max-width:60ch;margin:0;font-size:1.03rem;}
+
+  /* reveal system: visible by default; only hidden while JS runs (html.pre).
+     IntersectionObserver adds .in to each .reveal block to play the transition. */
+  .reveal .r-child{transition:opacity .6s ease, transform .6s ease;}
+  html.pre [data-hero],
+  html.pre [data-hero-visual]{opacity:0;}
+  html.pre .reveal .r-child{opacity:0;transform:translateY(20px);}
+  .reveal.in .r-child{opacity:1;transform:none;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .cards.four,.steps{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.contact-grid,.focus-grid,.faq-grid{grid-template-columns:1fr;}
+    .hero-grid{gap:44px;}
+    .cards,.pillars,.cards.four,.steps{grid-template-columns:1fr;}
+    .steps .step{padding-top:16px;}
+    .nav{
+      position:fixed;inset:0 0 auto 0;top:74px;flex-direction:column;align-items:flex-start;
+      gap:0;background:var(--paper);padding:8px var(--gutter) 24px;
+      box-shadow:0 20px 30px -20px rgba(18,47,39,.4);
+      transform:translateY(-140%);transition:transform .35s ease;
+    }
+    .nav.open{transform:translateY(0);}
+    .nav a{width:100%;padding:14px 0;border-bottom:1px solid var(--mist);}
+    .nav a::after{display:none;}
+    .nav .btn{margin-top:14px;width:100%;justify-content:center;}
+    .nav-toggle{display:inline-flex;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    html.pre [data-hero],html.pre [data-hero-visual]{opacity:1;}
+    .reveal .r-child{opacity:1 !important;transform:none !important;transition:none;}
+    .btn,.card,.contact-item,.tag-chip{transition:none;}
+  }
+</style>
+
+<script>
+  /* Add .pre only when we intend to animate, so content is fully visible
+     if JS is disabled or reduced-motion is on. Runs before paint = no flash. */
+  (function(){
+    try{
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        document.documentElement.classList.add('pre');
+      }
+    }catch(e){}
+  })();
+</script>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-head" id="top">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Myrtle Health Co home">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2c5 3 8 7 8 11a8 8 0 1 1-16 0c0-4 3-8 8-11Z" fill="#204a3c"/>
+        <path d="M12 6v13M12 11l3.2-2.4M12 14l-3-2.2" stroke="#c08a3e" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>Myrtle&nbsp;Health&nbsp;Co</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <a href="#about" data-scroll>About</a>
+      <a href="#services" data-scroll>Services</a>
+      <a href="#approach" data-scroll>Approach</a>
+      <a href="#faq" data-scroll>FAQ</a>
+      <a href="#contact" data-scroll>Contact</a>
+      <a href="#contact" class="btn btn-primary" data-scroll>Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" data-hero>Physiatry at the bedside</span>
+        <h1 data-hero>Rehabilitation medicine that meets patients <span class="accent">where they recover.</span></h1>
+        <p class="lede" data-hero>Myrtle Health Co is a specialized physiatry group delivering high-quality, on-site care to patients in skilled nursing facilities.</p>
+        <div class="hero-cta" data-hero>
+          <a href="#contact" class="btn btn-primary" data-scroll>
+            Get in touch
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#approach" class="btn btn-ghost" data-scroll>See how we work</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-hero-visual>
+        <div class="panel" aria-hidden="true">
+          <div class="panel-head">
+            <span class="panel-title">Functional progress</span>
+            <span class="panel-sub">recovery, tracked</span>
+          </div>
+          <div class="curve-wrap">
+            <svg class="curve-svg" viewBox="0 0 440 260" preserveAspectRatio="none" role="img">
+              <defs>
+                <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4c7a63" stop-opacity="0.28"/>
+                  <stop offset="1" stop-color="#4c7a63" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- gridlines -->
+              <g stroke="#dfe8e1" stroke-width="1">
+                <line x1="0" y1="60" x2="440" y2="60"/>
+                <line x1="0" y1="120" x2="440" y2="120"/>
+                <line x1="0" y1="180" x2="440" y2="180"/>
+              </g>
+              <!-- area under curve -->
+              <path id="curveArea" fill="url(#fill)" opacity="0"
+                d="M10,220 C90,214 120,180 180,150 C240,120 280,86 340,64 C380,50 410,44 430,40 L430,250 L10,250 Z"/>
+              <!-- the recovery line (draws in) -->
+              <path id="curveLine" fill="none" stroke="#204a3c" stroke-width="3" stroke-linecap="round"
+                d="M10,220 C90,214 120,180 180,150 C240,120 280,86 340,64 C380,50 410,44 430,40"/>
+              <!-- milestone dots -->
+              <g id="curveDots">
+                <circle cx="10"  cy="220" r="5" fill="#c08a3e"/>
+                <circle cx="180" cy="150" r="5" fill="#c08a3e"/>
+                <circle cx="340" cy="64"  r="5" fill="#c08a3e"/>
+                <circle cx="430" cy="40"  r="6" fill="#204a3c" stroke="#c08a3e" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="panel-legend">
+            <span>Admission</span><span>Ongoing care</span><span>Return of function</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section-pad" id="about">
+    <div class="wrap about-grid reveal">
+      <div>
+        <span class="eyebrow r-child">Who we are</span>
+        <p class="about-lead r-child" style="margin-top:1rem">A physician-led group, <em>embedded</em> in the facility.</p>
+      </div>
+      <div class="about-body">
+        <p class="r-child">We partner closely with therapy and nursing staff to improve function, reduce pain, and support meaningful recovery for every patient we see.</p>
+        <p class="r-child">Care is delivered directly at the bedside, on the facility's schedule, so patients don't have to leave and staff stay in the loop. Our physician-led model, backed by advanced practice support, keeps rehabilitation medicine timely, consistent, and focused on outcomes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHO WE SERVE ===================== -->
+  <section class="section-pad" id="who" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow r-child">Who we work with</span>
+        <h2 class="r-child">Support for everyone at the bedside.</h2>
+        <p class="r-child">Physiatry touches the whole care team. We're built to make each person's job easier and each patient's recovery steadier.</p>
+      </div>
+
+      <div class="cards four reveal">
+        <article class="card r-child">
+          <span class="tag">Facilities</span>
+          <h3>Skilled nursing</h3>
+          <p>Reliable physician coverage for physiatry, delivered on site so residents stay in place and care keeps moving.</p>
+        </article>
+        <article class="card r-child">
+          <span class="tag">Therapy</span>
+          <h3>Therapy teams</h3>
+          <p>A physician partner who reinforces therapy goals and helps clear the medical barriers that slow progress.</p>
+        </article>
+        <article class="card r-child">
+          <span class="tag">Nursing</span>
+          <h3>Nursing staff</h3>
+          <p>Clear guidance and consistent communication that fits into daily rounds instead of adding to them.</p>
+        </article>
+        <article class="card r-child">
+          <span class="tag">Patients</span>
+          <h3>Patients &amp; families</h3>
+          <p>Rehabilitation care centered on comfort, function, and a recovery that carries into everyday life.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section-pad" id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow r-child">What we deliver</span>
+        <h2 class="r-child">Consistent physiatry, on site.</h2>
+        <p class="r-child">A physician-led model with advanced practice support, built to fit the way skilled nursing facilities already work.</p>
+      </div>
+
+      <div class="cards reveal">
+        <article class="card r-child">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"/><path d="M3 12h4l2-4 2 8 2-5 1 1h5" stroke-width="1.4"/></svg>
+          <h3>Bedside consults</h3>
+          <p>Physician evaluation and rehabilitation management delivered directly at the bedside, without transferring the patient elsewhere.</p>
+        </article>
+
+        <article class="card r-child">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg>
+          <h3>Rehabilitation management</h3>
+          <p>Care plans coordinated with therapy and nursing so goals for function, pain, and mobility move forward together.</p>
+        </article>
+
+        <article class="card r-child">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/><circle cx="12" cy="12" r="3.2"/></svg>
+          <h3>Reliable continuity</h3>
+          <p>Timely, consistent follow-through visit after visit, keeping recovery on track and the whole care team aligned.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOCUS AREAS ===================== -->
+  <section class="section-pad" id="focus" style="padding-top:0">
+    <div class="wrap focus-grid reveal">
+      <div class="focus-copy">
+        <span class="eyebrow r-child">Focus areas</span>
+        <h2 class="r-child">The conditions physiatry moves.</h2>
+        <p class="r-child">Our physicians concentrate on the functional problems that keep patients in a bed longer than they need to be, working across the range of cases skilled nursing facilities see every day.</p>
+      </div>
+      <div class="tags">
+        <span class="tag-chip r-child">Post-stroke recovery</span>
+        <span class="tag-chip r-child">Orthopedic &amp; post-surgical rehab</span>
+        <span class="tag-chip r-child">Deconditioning &amp; mobility loss</span>
+        <span class="tag-chip r-child">Acute &amp; chronic pain</span>
+        <span class="tag-chip r-child">Fall &amp; fracture recovery</span>
+        <span class="tag-chip r-child">Spasticity management</span>
+        <span class="tag-chip r-child">Neuromuscular conditions</span>
+        <span class="tag-chip r-child">Amputee rehabilitation</span>
+        <span class="tag-chip r-child">Wound-related immobility</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="section-pad" id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow r-child">How it works</span>
+        <h2 class="r-child">Getting started is straightforward.</h2>
+        <p class="r-child">A short, predictable path from first contact to consistent care, designed to slot into how your facility already runs.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step r-child">
+          <span class="num">01</span>
+          <h3>Referral &amp; onboarding</h3>
+          <p>You reach out and we set up coverage, aligning on schedules, documentation, and points of contact.</p>
+        </div>
+        <div class="step r-child">
+          <span class="num">02</span>
+          <h3>Bedside evaluation</h3>
+          <p>Our physician team evaluates patients on site and identifies what's limiting function and recovery.</p>
+        </div>
+        <div class="step r-child">
+          <span class="num">03</span>
+          <h3>Coordinated plan</h3>
+          <p>We build a rehabilitation plan alongside therapy and nursing, with clear, shared goals for each patient.</p>
+        </div>
+        <div class="step r-child">
+          <span class="num">04</span>
+          <h3>Ongoing follow-through</h3>
+          <p>Consistent revisits keep momentum, adjust the plan as patients change, and keep the whole team informed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== APPROACH ===================== -->
+  <section class="section-pad" id="approach" style="padding-top:0">
+    <div class="wrap">
+      <div class="approach reveal">
+        <span class="eyebrow r-child">Our approach</span>
+        <h2 class="r-child">Built around what recovery actually requires.</h2>
+        <p class="intro r-child">Physiatry works best when it's woven into daily care, not bolted on. We stay close to the people already at the bedside and measure success by what patients get back.</p>
+        <div class="pillars">
+          <div class="pillar r-child">
+            <span class="dot"></span>
+            <h3>Improve function</h3>
+            <p>Restoring the movement and independence that let patients participate in their own recovery.</p>
+          </div>
+          <div class="pillar r-child">
+            <span class="dot"></span>
+            <h3>Reduce pain</h3>
+            <p>Thoughtful, physician-led pain management so therapy can progress and comfort improves.</p>
+          </div>
+          <div class="pillar r-child">
+            <span class="dot"></span>
+            <h3>Support recovery</h3>
+            <p>Partnering with therapy and nursing to support meaningful, lasting recovery for each patient.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section-pad" id="faq" style="padding-top:0">
+    <div class="wrap faq-grid reveal">
+      <div>
+        <span class="eyebrow r-child">Questions</span>
+        <h2 class="r-child" style="font-size:clamp(2rem,3.6vw,2.8rem);margin-top:.4em">Good to know.</h2>
+        <p class="r-child" style="color:#3a4c44;margin:.6rem 0 0">Can't find what you're looking for? Reach out and we'll answer directly.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item r-child" open>
+          <summary>Where do you provide care?<span class="plus"></span></summary>
+          <p class="faq-answer">On site, at the bedside, inside the skilled nursing facilities we partner with. Care comes to the patient rather than the other way around.</p>
+        </details>
+        <details class="faq-item r-child">
+          <summary>Do patients have to travel for appointments?<span class="plus"></span></summary>
+          <p class="faq-answer">No. Because our physicians see patients in place, there are no transfers to coordinate and no time lost to transport.</p>
+        </details>
+        <details class="faq-item r-child">
+          <summary>Who delivers the care?<span class="plus"></span></summary>
+          <p class="faq-answer">A physician-led team backed by advanced practice support, so patients get physician oversight with the consistency of regular, timely visits.</p>
+        </details>
+        <details class="faq-item r-child">
+          <summary>How do you work with our therapy and nursing teams?<span class="plus"></span></summary>
+          <p class="faq-answer">Closely. We coordinate goals with therapy, keep nursing informed, and fit our communication into the routines your staff already follow.</p>
+        </details>
+        <details class="faq-item r-child">
+          <summary>How do we get started?<span class="plus"></span></summary>
+          <p class="faq-answer">Reach out by email or phone. Onboarding is brief, and we handle the setup so coverage can begin without disrupting your operations.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <!-- ===================== SECONDARY CTA ===================== -->
+  <section class="cta-band" id="cta">
+    <div class="wrap reveal">
+      <h2 class="r-child">Bring consistent physiatry to your facility.</h2>
+      <p class="r-child">Whether you're a skilled nursing facility, therapy team, or referral partner, we'd like to hear how we can help your patients recover.</p>
+      <a href="#contact" class="btn btn-gold r-child" data-scroll>
+        Start the conversation
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="section-pad" id="contact" style="padding-top:0">
+    <div class="wrap contact-grid reveal">
+      <div class="contact-lead">
+        <span class="eyebrow r-child">Contact</span>
+        <h2 class="r-child">Let's talk about your patients.</h2>
+        <p class="r-child">Reach out directly and a member of our team will follow up. No forms, no wait.</p>
+      </div>
+      <div class="contact-list">
+        <a class="contact-item r-child" href="mailto:[EMAIL]">
+          <span class="ci-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span>
+            <span class="ci-label">Email</span><br>
+            <span class="ci-value">[EMAIL]</span>
+          </span>
+        </a>
+        <a class="contact-item r-child" href="tel:[PHONE]">
+          <span class="ci-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <span>
+            <span class="ci-label">Phone</span><br>
+            <span class="ci-value">[PHONE]</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand">
+          <svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2c5 3 8 7 8 11a8 8 0 1 1-16 0c0-4 3-8 8-11Z" fill="#9ab8a8"/>
+            <path d="M12 6v13M12 11l3.2-2.4M12 14l-3-2.2" stroke="#c08a3e" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>Myrtle Health Co</span>
+        </div>
+        <p class="foot-tag">Specialized physiatry, delivered on site to patients in skilled nursing facilities.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#about" data-scroll>About</a>
+        <a href="#services" data-scroll>Services</a>
+        <a href="#approach" data-scroll>Approach</a>
+        <a href="#contact" data-scroll>Contact</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year"></span> Myrtle Health Co. All rights reserved.</span>
+      <span>myrtlehealthco.com</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+  var html = document.documentElement;
+  var reduce = false;
+  try{ reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---- mobile menu ---- */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+
+  /* ---- smooth scroll (native, header-offset aware) ---- */
+  function scrollToTarget(id){
+    var el = document.querySelector(id);
+    if(!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 62;
+    try{ window.scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'}); }
+    catch(e){ window.scrollTo(0, y); }
+  }
+  document.querySelectorAll('[data-scroll]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('href');
+      if(id && id.charAt(0) === '#'){
+        e.preventDefault();
+        if(nav.classList.contains('open')){
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded','false');
+        }
+        scrollToTarget(id);
+      }
+    });
+  });
+
+  /* ---- header background on scroll ---- */
+  var head = document.querySelector('.site-head');
+  function onScroll(){ head.classList.toggle('scrolled', window.scrollY > 40); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---- reveal-on-scroll via IntersectionObserver (reliable everywhere) ---- */
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function showBlock(block){
+    var kids = block.querySelectorAll('.r-child');
+    for(var i=0;i<kids.length;i++){ kids[i].style.transitionDelay = (i*80) + 'ms'; }
+    block.classList.add('in');
+  }
+  if(reduce || !('IntersectionObserver' in window)){
+    blocks.forEach(showBlock);
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ showBlock(en.target); io.unobserve(en.target); }
+      });
+    }, {rootMargin: '0px 0px -12% 0px', threshold: 0.12});
+    blocks.forEach(function(b){ io.observe(b); });
+    // Any block already in view on load: reveal immediately
+    blocks.forEach(function(b){
+      if(b.getBoundingClientRect().top < window.innerHeight){ showBlock(b); }
+    });
+  }
+
+  /* ---- hero entrance + signature curve (GSAP, fully guarded) ---- */
+  function revealHeroStatic(){
+    document.querySelectorAll('[data-hero],[data-hero-visual]').forEach(function(el){ el.style.opacity = 1; el.style.transform = 'none'; });
+    var ca = document.getElementById('curveArea'); if(ca) ca.style.opacity = 1;
+    html.classList.remove('pre');
+  }
+
+  var gsapOK = (typeof gsap !== 'undefined');
+  if(!gsapOK || reduce){
+    revealHeroStatic();
+  } else {
+    try{
+      html.classList.remove('pre'); // gsap now controls inline styles
+      var tl = gsap.timeline({defaults:{ease:'power3.out'}});
+      tl.from('[data-hero]', {y:26, opacity:0, duration:0.8, stagger:0.12})
+        .from('[data-hero-visual]', {y:30, opacity:0, scale:0.97, duration:0.9}, '-=0.5');
+
+      var line = document.getElementById('curveLine');
+      if(line && line.getTotalLength){
+        var len = line.getTotalLength();
+        gsap.set(line, {strokeDasharray: len, strokeDashoffset: len});
+        gsap.set('#curveDots circle', {scale:0, transformOrigin:'center'});
+        tl.to(line, {strokeDashoffset:0, duration:1.5, ease:'power2.inOut'}, '-=0.6')
+          .to('#curveArea', {opacity:1, duration:0.8}, '-=0.9')
+          .to('#curveDots circle', {scale:1, duration:0.45, stagger:0.14, ease:'back.out(2)'}, '-=1.0');
+      } else {
+        var ca2 = document.getElementById('curveArea'); if(ca2) ca2.style.opacity = 1;
+      }
+    }catch(err){
+      revealHeroStatic();
+    }
+  }
+
+  /* ---- FAILSAFE: nothing may stay invisible ---- */
+  setTimeout(function(){
+    document.querySelectorAll('[data-hero],[data-hero-visual]').forEach(function(el){
+      if(parseFloat(getComputedStyle(el).opacity) === 0){ el.style.opacity = 1; el.style.transform = 'none'; }
+    });
+    var ca = document.getElementById('curveArea');
+    if(ca && parseFloat(getComputedStyle(ca).opacity) === 0){ ca.style.opacity = 1; }
+    // any reveal block sitting in the viewport but not yet shown
+    blocks.forEach(function(b){
+      if(!b.classList.contains('in') && b.getBoundingClientRect().top < window.innerHeight){ showBlock(b); }
+    });
+    html.classList.remove('pre');
+  }, 2400);
+})();
+</script>
+

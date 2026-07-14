@@ -1,0 +1,27 @@
+---
+import Leaf from './atoms/Leaf.astro';
+import Button from './atoms/Button.astro';
+---
+
+<header class="site-head" id="top">
+	<div class="wrap flex items-center justify-between h-[74px]">
+		<a class="brand flex items-center gap-[.6em] no-underline font-serif text-[1.35rem] font-semibold text-ink tracking-[-.01em]" href="#top" aria-label="Myrtle Health home">
+			<Leaf variant="dark" class="w-[26px] h-[26px] flex-none" />
+			<span>Myrtle&nbsp;Health</span>
+		</a>
+
+		<button class="nav-toggle hidden bg-none border-0 cursor-pointer p-2 text-ink" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+			<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+		</button>
+
+		<nav class="nav flex items-center gap-8" id="primaryNav" aria-label="Primary">
+			<a href="#about" class="nav-link no-underline font-medium text-[.96rem] text-myrtle" data-scroll>About</a>
+			<a href="#services" class="nav-link no-underline font-medium text-[.96rem] text-myrtle" data-scroll>Services</a>
+			<a href="#approach" class="nav-link no-underline font-medium text-[.96rem] text-myrtle" data-scroll>Approach</a>
+			<a href="#faq" class="nav-link no-underline font-medium text-[.96rem] text-myrtle" data-scroll>FAQ</a>
+			<a href="#contact" class="nav-link no-underline font-medium text-[.96rem] text-myrtle" data-scroll>Contact</a>
+			<a href="https://myrtlehealth.rowsone.com/careers" class="nav-link no-underline font-medium text-[.96rem] text-myrtle" target="_blank" rel="noopener noreferrer">Careers</a>
+			<Button variant="primary" size="nav" href="#contact" data-scroll>Get in touch</Button>
+		</nav>
+	</div>
+</header>

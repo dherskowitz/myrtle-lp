@@ -1,0 +1,12 @@
+---
+/* Uppercase label with a leading gold rule (styled via .eyebrow in global.css).
+   Pass extra classes (e.g. r-child, or the dark-section sage override) through. */
+interface Props {
+	class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<span class:list={['eyebrow', className]}>
+	<slot />
+</span>

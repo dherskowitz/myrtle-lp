@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import WhoWeServe from '../components/WhoWeServe.astro';
+import Services from '../components/Services.astro';
+import FocusAreas from '../components/FocusAreas.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Approach from '../components/Approach.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Divider from '../components/atoms/Divider.astro';
+---
+
+<BaseLayout>
+	<Header />
+	<main>
+		<Hero />
+		<Divider />
+		<About />
+		<WhoWeServe />
+		<Services />
+		<FocusAreas />
+		<HowItWorks />
+		<Approach />
+		<Faq />
+		<Divider />
+		<CtaBand />
+		<Contact />
+	</main>
+	<Footer />
+</BaseLayout>
